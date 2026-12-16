@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
+import { BADGES } from '@/lib/game-engine'
 import { Flame, Award, TrendingUp } from 'lucide-react'
 import { calculateLevel } from '@/lib/game-engine'
 
@@ -214,8 +215,6 @@ interface BadgeGalleryProps {
 }
 
 export const BadgeGallery = ({ earnedBadges, className }: BadgeGalleryProps) => {
-  const { BADGES } = require('@/lib/game-engine')
-
   return (
     <div className={cn('grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3', className)}>
       {BADGES.map((badge: any) => {
