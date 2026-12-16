@@ -1,0 +1,60 @@
+# Supabase Local Development Configuration
+# Copy this to supabase/config.toml and adjust as needed
+
+[api]
+port = 54321
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+port = 54323
+api_url = "http://localhost:54321"
+
+[inbucket]
+port = 54324
+smtp_port = 54325
+pop_port = 54326
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+jwt_expiry = 3600
+enable_signup = true
+enable_anonymous_sign_ins = false
+min_password_length = 8
+password_min_length = 8
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+# For local dev, disable email confirmations
+# In production, set to true and configure SMTP
+
+[auth.sms]
+enable_signup = false
+enable_confirmations = false
+
+[auth.external]
+# Google OAuth
+google = { enabled = true, client_id = "your-google-client-id", secret = "your-google-secret", redirect_uri = "http://localhost:3000/auth/callback" }
+# GitHub OAuth
+github = { enabled = true, client_id = "your-github-client-id", secret = "your-github-secret", redirect_uri = "http://localhost:3000/auth/callback" }
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[realtime]
+enabled = true
+max_rows_per_second = 1000
+
+[edge_functions]
+enabled = true
+import_map = "supabase/functions/import_map.json"
+
+[functions]
+verify_jwt = true

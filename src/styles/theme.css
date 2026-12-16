@@ -1,0 +1,164 @@
+/* Theme CSS Variables - Light, Dark, Exam modes */
+
+:root {
+  /* Light theme (default) */
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F1F5F9;
+  --bg-hover: #F1F5F9;
+  --bg-active: #E2E8F0;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-inverse: #FFFFFF;
+
+  --border-primary: #E2E8F0;
+  --border-secondary: #CBD5E1;
+  --border-focus: #FF9933;
+
+  --accent-primary: #FF9933;
+  --accent-hover: #CC7700;
+  --accent-light: #FFF3E0;
+  --accent-glow: rgba(255, 153, 51, 0.3);
+
+  --success-primary: #10B981;
+  --success-light: #D1FAE5;
+  --success-glow: rgba(16, 185, 129, 0.3);
+
+  --danger-primary: #EF4444;
+  --danger-light: #FEE2E2;
+  --danger-glow: rgba(239, 68, 68, 0.3);
+
+  --warning-primary: #F59E0B;
+  --warning-light: #FEF3C7;
+
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+  --shadow-elevated: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  --ring-circumference: 251.2;
+  --ring-offset: 0;
+}
+
+/* Dark theme */
+.dark {
+  --bg-primary: #020617;
+  --bg-secondary: #0B1D3A;
+  --bg-tertiary: #0F172A;
+  --bg-hover: #1E3A5F;
+  --bg-active: #1E3A5F;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #0F172A;
+
+  --border-primary: #1E3A5F;
+  --border-secondary: #334155;
+  --border-focus: #FF9933;
+
+  --accent-primary: #FF9933;
+  --accent-hover: #CC7700;
+  --accent-light: #FF9933;
+  --accent-glow: rgba(255, 153, 51, 0.4);
+
+  --success-primary: #10B981;
+  --success-light: #064E3B;
+  --success-glow: rgba(16, 185, 129, 0.4);
+
+  --danger-primary: #EF4444;
+  --danger-light: #7F1D1D;
+  --danger-glow: rgba(239, 68, 68, 0.4);
+
+  --warning-primary: #F59E0B;
+  --warning-light: #78350F;
+
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  --shadow-elevated: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+}
+
+/* Exam mode (high contrast, minimal distractions) */
+.exam-mode {
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-tertiary: #111111;
+  --bg-hover: #1A1A1A;
+  --bg-active: #222222;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --text-muted: #888888;
+  --text-inverse: #000000;
+
+  --border-primary: #333333;
+  --border-secondary: #444444;
+  --border-focus: #FFB800;
+
+  --accent-primary: #FFB800;
+  --accent-hover: #FFCC33;
+  --accent-light: #332200;
+  --accent-glow: rgba(255, 184, 0, 0.3);
+
+  --success-primary: #00E676;
+  --success-light: #00331A;
+  --success-glow: rgba(0, 230, 118, 0.3);
+
+  --danger-primary: #FF1744;
+  --danger-light: #33000A;
+  --danger-glow: rgba(255, 23, 68, 0.3);
+
+  --warning-primary: #FFD600;
+  --warning-light: #332B00;
+
+  --shadow-card: none;
+  --shadow-elevated: none;
+  --shadow-modal: 0 0 0 2px #FFFFFF;
+}
+
+/* Subject-specific gradients for mastery rings */
+:root {
+  --polity-gradient: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  --economy-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --environment-gradient: linear-gradient(135deg, #059669 0%, #047857 100%);
+  --scitech-gradient: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  --history-gradient: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --geography-gradient: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+  --ca-gradient: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+}
+
+/* Difficulty colors */
+:root {
+  --difficulty-easy: #10B981;
+  --difficulty-medium: #F59E0B;
+  --difficulty-hard: #EF4444;
+}
+
+/* XP Level colors */
+:root {
+  --level-bronze: #CD7F32;
+  --level-silver: #C0C0C0;
+  --level-gold: #FFD700;
+  --level-platinum: #E5E4E2;
+  --level-diamond: #B9F2FF;
+}
+
+/* Streak colors */
+:root {
+  --streak-1: #FF9933;
+  --streak-7: #F59E0B;
+  --streak-30: #EF4444;
+  --streak-60: #8B5CF6;
+  --streak-100: #EC4899;
+}
+
+/* Badge rarity colors */
+:root {
+  --badge-common: #94A3B8;
+  --badge-uncommon: #10B981;
+  --badge-rare: #3B82F6;
+  --badge-epic: #8B5CF6;
+  --badge-legendary: #F59E0B;
+  --badge-mythic: #EC4899;
+}

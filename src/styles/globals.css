@@ -1,0 +1,378 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 11 29 58;
+    --color-accent: 255 153 51;
+    --color-success: 16 185 129;
+    --color-danger: 239 68 68;
+    --color-warning: 245 158 11;
+  }
+
+  * {
+    @apply border-border-light;
+  }
+
+  html {
+    @apply scroll-smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-surface-light text-text-primary-light antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Dark mode */
+  .dark {
+    @apply bg-surface-dark text-text-primary-dark;
+  }
+
+  .dark * {
+    @apply border-border-dark;
+  }
+
+  /* Exam mode (high contrast) */
+  .exam-mode {
+    @apply bg-surface-exam text-text-primary-exam;
+  }
+
+  .exam-mode * {
+    @apply border-border-exam;
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-surface-light;
+  }
+
+  .dark :focus-visible {
+    @apply ring-offset-surface-dark;
+  }
+
+  .exam-mode :focus-visible {
+    @apply ring-offset-surface-exam ring-white;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-accent/30 text-text-primary-light;
+  }
+
+  .dark ::selection {
+    @apply bg-accent/30 text-text-primary-dark;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-light rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted-light;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-border-dark;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted-dark;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Container */
+  .container-app {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Page transitions */
+  .page-enter {
+    @apply animate-fade-in animate-slide-up;
+  }
+
+  .page-exit {
+    @apply animate-fade-out animate-slide-down;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl shadow-card transition-all duration-normal;
+  }
+
+  .card-hover {
+    @apply hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  .card-interactive {
+    @apply cursor-pointer active:scale-[0.98] active:shadow-card;
+  }
+
+  /* Button base (extended in Button.tsx) */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  /* Input base */
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-text-primary-light dark:text-text-primary-dark placeholder:text-text-muted-light dark:placeholder:text-text-muted-dark transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-transparent;
+  }
+
+  .input-error {
+    @apply border-danger focus-visible:ring-danger;
+  }
+
+  /* Badge base */
+  .badge-base {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  /* Ring progress (used in Ring component) */
+  .ring-progress {
+    @apply transform -rotate-90;
+  }
+
+  /* Toast */
+  .toast-enter {
+    @apply animate-slide-in-right animate-fade-in;
+  }
+
+  .toast-exit {
+    @apply animate-slide-out-right animate-fade-out;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-40 animate-fade-in;
+  }
+
+  .modal-content {
+    @apply fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface-light dark:bg-surface-dark rounded-2xl shadow-modal z-50 w-full max-w-lg animate-scale-in;
+  }
+
+  /* Sheet (bottom sheet on mobile) */
+  .sheet-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-40 animate-fade-in;
+  }
+
+  .sheet-content {
+    @apply fixed bottom-0 left-0 right-0 bg-surface-light dark:bg-surface-dark rounded-t-2xl shadow-modal z-50 animate-slide-up max-h-[85vh] overflow-y-auto;
+  }
+
+  /* Tab indicator */
+  .tab-indicator {
+    @apply absolute bottom-0 h-0.5 bg-accent rounded-full transition-transform duration-fast ease-out;
+  }
+
+  /* Avatar */
+  .avatar {
+    @apply inline-flex items-center justify-center rounded-full bg-accent/20 text-accent font-medium select-none;
+  }
+
+  /* Streak flame */
+  .streak-flame {
+    @apply animate-streak-flame origin-center;
+  }
+
+  /* XP Bar */
+  .xp-bar {
+    @apply h-2 bg-border-light dark:bg-border-dark rounded-full overflow-hidden;
+  }
+
+  .xp-bar-fill {
+    @apply h-full bg-gradient-to-r from-accent to-accent-hover rounded-full animate-xp-fill;
+  }
+
+  /* Question option */
+  .option-row {
+    @apply relative flex items-center gap-3 p-4 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark transition-all duration-fast;
+  }
+
+  .option-row-selected {
+    @apply border-accent bg-accent/10;
+  }
+
+  .option-row-correct {
+    @apply border-success bg-success/10;
+  }
+
+  .option-row-incorrect {
+    @apply border-danger bg-danger/10;
+  }
+
+  .option-row-eliminated {
+    @apply opacity-40 line-through;
+  }
+
+  .option-row-flagged {
+    @apply border-warning bg-warning/10;
+  }
+
+  /* Timer */
+  .timer-warning {
+    @apply text-warning animate-pulse-soft;
+  }
+
+  .timer-danger {
+    @apply text-danger animate-pulse-soft;
+  }
+
+  /* Confetti */
+  .confetti-container {
+    @apply fixed inset-0 pointer-events-none overflow-hidden z-50;
+  }
+
+  /* Leaderboard row */
+  .leaderboard-row {
+    @apply flex items-center gap-4 p-3 rounded-xl transition-colors duration-fast;
+  }
+
+  .leaderboard-row-current {
+    @apply bg-accent/10 border border-accent/20;
+  }
+
+  /* Squad card */
+  .squad-card {
+    @apply card card-hover p-5;
+  }
+
+  /* Challenge card */
+  .challenge-card {
+    @apply card p-5;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply card p-5;
+  }
+
+  /* Mastery ring container */
+  .mastery-ring {
+    @apply relative inline-flex flex-col items-center;
+  }
+
+  /* Weakness radar item */
+  .weakness-item {
+    @apply flex items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark;
+  }
+
+  /* Mock navigator */
+  .mock-nav-btn {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center text-sm font-medium transition-all duration-fast;
+  }
+
+  .mock-nav-btn-answered {
+    @apply bg-success/20 text-success border border-success/30;
+  }
+
+  .mock-nav-btn-current {
+    @apply bg-accent text-primary-900 font-bold shadow-lg shadow-accent/30;
+  }
+
+  .mock-nav-btn-flagged {
+    @apply bg-warning/20 text-warning border border-warning/30;
+  }
+
+  .mock-nav-btn-visited {
+    @apply bg-border-light dark:bg-border-dark text-text-secondary-light dark:text-text-secondary-dark;
+  }
+
+  /* Chart container */
+  .chart-container {
+    @apply w-full h-64;
+  }
+
+  /* Onboarding step */
+  .onboarding-step {
+    @apply animate-slide-up;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply animate-pulse bg-border-light dark:bg-border-dark rounded;
+  }
+
+  /* Empty state */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-12 px-4 text-center;
+  }
+
+  /* Error state */
+  .error-state {
+    @apply flex flex-col items-center justify-center py-12 px-4 text-center text-danger;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .tap-highlight-transparent {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
