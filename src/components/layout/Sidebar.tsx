@@ -28,13 +28,13 @@ export function Sidebar({ navigation, location, open, onClose }: SidebarProps) {
             animate={{ x: 0 }}
             exit={{ x: -300 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="fixed left-0 top-0 bottom-0 z-50 w-64 lg:hidden bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark shadow-elevated flex flex-col"
+            className="fixed left-0 top-0 bottom-0 z-50 w-64 lg:hidden bg-paper-card dark:bg-slate-card border-r border-paper-border dark:border-slate-border shadow-elevated flex flex-col"
           >
-            <div className="flex items-center justify-between h-16 px-4 border-b border-border-light dark:border-border-dark">
-              <span className="font-display font-semibold text-heading-md text-text-primary-light dark:text-text-primary-dark">
+            <div className="flex items-center justify-between h-16 px-4 border-b border-paper-border dark:border-slate-border">
+              <span className="font-ui font-semibold text-heading-md text-ink-primary dark:text-slate-ink-primary">
                 PrelimsQuest
               </span>
-              <button onClick={onClose} className="p-2 rounded-xl hover:bg-surface-hover" aria-label="Close menu">
+              <button onClick={onClose} className="p-2 rounded-xl hover:bg-paper-elevated dark:hover:bg-slate-elevated text-ink-secondary dark:text-slate-ink-secondary" aria-label="Close menu">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -44,9 +44,9 @@ export function Sidebar({ navigation, location, open, onClose }: SidebarProps) {
       </AnimatePresence>
 
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex lg:flex-col fixed left-0 top-0 bottom-0 z-40 w-64 bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark">
-        <div className="flex items-center justify-between h-16 px-4 border-b border-border-light dark:border-border-dark">
-          <span className="font-display font-semibold text-heading-md text-text-primary-light dark:text-text-primary-dark">
+      <aside className="hidden lg:flex lg:flex-col fixed left-0 top-0 bottom-0 z-40 w-64 bg-paper-card dark:bg-slate-card border-r border-paper-border dark:border-slate-border">
+        <div className="flex items-center justify-between h-16 px-4 border-b border-paper-border dark:border-slate-border">
+          <span className="font-ui font-semibold text-heading-md text-ink-primary dark:text-slate-ink-primary">
             PrelimsQuest
           </span>
         </div>
@@ -75,13 +75,13 @@ function SidebarContent({ navigation, location }: {
                   className={cn(
                     'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-fast',
                     isActive
-                      ? 'bg-accent/10 text-accent border border-accent/20'
-                      : 'text-text-secondary-light dark:text-text-secondary-dark hover:bg-surface-hover hover:text-text-primary-light dark:hover:text-text-primary-dark'
+                      ? 'bg-accent-light dark:bg-accent/10 text-accent border border-accent/20'
+                      : 'text-ink-secondary dark:text-slate-ink-secondary hover:bg-paper-elevated dark:hover:bg-slate-elevated hover:text-ink-primary dark:hover:text-slate-ink-primary'
                   )}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   <Icon className={cn('w-5 h-5 flex-shrink-0', isActive && 'text-accent')} aria-hidden="true" />
-                  <span className="font-medium">{item.label}</span>
+                  <span className="font-medium text-ui">{item.label}</span>
                 </NavLink>
               </li>
             )
@@ -89,10 +89,10 @@ function SidebarContent({ navigation, location }: {
         </ul>
       </nav>
 
-      <div className="mt-auto border-t border-border-light dark:border-border-dark pt-4 space-y-2">
+      <div className="mt-auto border-t border-paper-border dark:border-slate-border pt-4 space-y-2">
         <Button variant="ghost" className="w-full justify-start gap-3" onClick={() => {}}>
           <Settings className="w-5 h-5" />
-          <span>Settings</span>
+          <span className="text-ui">Settings</span>
         </Button>
       </div>
     </div>

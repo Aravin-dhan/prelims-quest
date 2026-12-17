@@ -15,7 +15,7 @@ interface TabsProps {
   tabs: Tab[]
   activeTab: string
   onChange: (tabId: string) => void
-  variant?: 'default' | 'pills' | 'underline'
+  variant?: 'default' | 'pills' | 'underline' | 'segmented'
   className?: string
   vertical?: boolean
 }
@@ -27,7 +27,7 @@ export const Tabs = ({ tabs, activeTab, onChange, variant = 'default', className
   useEffect(() => {
     const activeTabEl = tabRefs.current.get(activeTab)
     const indicator = indicatorRef.current
-    if (activeTabEl && indicator && variant === 'underline') {
+    if (activeTabEl && indicator && (variant === 'underline' || variant === 'segmented')) {
       const parent = activeTabEl.parentElement
       if (parent) {
         indicator.style.width = `${activeTabEl.offsetWidth}px`
@@ -39,18 +39,23 @@ export const Tabs = ({ tabs, activeTab, onChange, variant = 'default', className
   const baseStyles = 'relative z-10 px-4 py-2.5 rounded-xl font-medium transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none'
 
   const variants = {
-    default: 'text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark hover:bg-surface-hover data-[active]:text-accent data-[active]:bg-accent/10',
-    pills: 'text-text-secondary-light dark:text-text-secondary-dark hover:bg-surface-hover data-[active]:bg-accent data-[active]:text-primary-900 data-[active]:shadow-lg data-[active]:shadow-accent/30',
-    underline: 'text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark pb-2 data-[active]:text-accent',
+    default: 'text-ink-secondary dark:text-slate-ink-secondary hover:text-ink-primary dark:hover:text-slate-ink-primary hover:bg-paper-elevated dark:hover:bg-slate-elevated data-[active=true]:text-accent data-[active=true]:bg-accent-light dark:data-[active=true]:bg-accent/10',
+    pills: 'text-ink-secondary dark:text-slate-ink-secondary hover:bg-paper-elevated dark:hover:bg-slate-elevated data-[active=true]:bg-accent data-[active=true]:text-white data-[active=true]:shadow-card-hover',
+    underline: 'text-ink-secondary dark:text-slate-ink-secondary hover:text-ink-primary dark:hover:text-slate-ink-primary pb-2 data-[active=true]:text-accent',
+    segmented: 'text-ink-secondary dark:text-slate-ink-secondary data-[active=true]:text-ink-primary dark:data-[active=true]:text-slate-ink-primary',
   }
 
   return (
-    <div className={cn('flex', vertical && 'flex-col', className)} role="tablist" aria-orientation={vertical ? 'vertical' : 'horizontal'}>
-      {variant === 'underline' && (
+    <div className={cn('flex items-center gap-1', vertical && 'flex-col', className)} role="tablist" aria-orientation={vertical ? 'vertical' : 'horizontal'}>
+      {(variant === 'underline' || variant === 'segmented') && (
         <motion.div
           ref={indicatorRef}
-          className="tab-indicator absolute bottom-0 left-0 h-0.5 bg-accent rounded-full"
+          className={cn(
+            'absolute bottom-0 left-0 h-0.5 bg-accent rounded-full transition-transform duration-fast ease-out',
+            variant === 'segmented' && 'bg-paper-card dark:bg-slate-card shadow-card rounded-xl h-[calc(100%-4px)] bottom-2 top-2'
+          )}
           style={{ width: 0, transform: 'translateX(0)' }}
+          animate={{ width: tabRefs.current.get(activeTab)?.offsetWidth || 0, transform: `translateX(${tabRefs.current.get(activeTab)?.offsetLeft || 0}px)` }}
         />
       )}
       {tabs.map((tab) => {
@@ -78,7 +83,7 @@ export const Tabs = ({ tabs, activeTab, onChange, variant = 'default', className
             {tab.badge && (
               <span className={cn(
                 'ml-2 px-1.5 py-0.5 text-xs font-bold rounded-full',
-                isActive ? 'bg-primary-900/30 text-accent' : 'bg-border-light dark:bg-border-dark text-text-muted-light dark:text-text-muted-dark'
+                isActive ? 'bg-accent/20 text-accent' : 'bg-paper-border dark:bg-slate-border text-ink-muted dark:text-slate-ink-muted'
               )}>
                 {tab.badge}
               </span>

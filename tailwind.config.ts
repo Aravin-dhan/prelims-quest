@@ -9,84 +9,130 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: '#0B1D3A',
-          light: '#1E3A5F',
-          dark: '#061021',
-          50: '#EFF6FF',
-          100: '#DBEAFE',
-          200: '#BFDBFE',
-          300: '#93C5FD',
-          400: '#60A5FA',
-          500: '#3B82F6',
-          600: '#2563EB',
-          700: '#1D4ED8',
-          800: '#1E3A5F',
-          900: '#1E3A5F',
-          950: '#0B1D3A'
+        // Warm Paper & Ink Palette (Default Light Mode)
+        paper: {
+          50: '#FAF9F6',
+          100: '#F5F3EE',
+          200: '#E6E4DD',
+          300: '#D4D1C9',
+          400: '#B8B3A8',
+          500: '#9C968A',
+          600: '#7D786E',
+          700: '#5E5A54',
+          800: '#42403D',
+          900: '#2A2926',
+          950: '#151413',
+        },
+        ink: {
+          50: '#FAFAFA',
+          100: '#F4F4F5',
+          200: '#E4E4E7',
+          300: '#D4D4D8',
+          400: '#A1A1AA',
+          500: '#71717A',
+          600: '#52525B',
+          700: '#3F3F46',
+          800: '#27272A',
+          900: '#18181B',
+          950: '#09090B',
         },
         accent: {
-          DEFAULT: '#FF9933',
-          hover: '#CC7700',
-          light: '#FFF3E0',
-          50: '#FFF8F0',
-          100: '#FFF3E0',
-          200: '#FFE0B2',
-          300: '#FFCC80',
-          400: '#FFB74D',
-          500: '#FFA726',
-          600: '#FF9933',
-          700: '#FB8C00',
-          800: '#F57C00',
-          900: '#E65100'
+          50: '#FFF7ED',
+          100: '#FFEDD5',
+          200: '#FED7AA',
+          300: '#FDBA74',
+          400: '#FB923C',
+          500: '#F97316',
+          600: '#EA580C',
+          700: '#C2410C',
+          800: '#9A3412',
+          900: '#7C2D12',
+          950: '#431407',
         },
-        success: {
-          DEFAULT: '#10B981',
-          light: '#D1FAE5',
-          dark: '#065F46'
-        },
-        danger: {
-          DEFAULT: '#EF4444',
-          light: '#FEE2E2',
-          dark: '#991B1B'
-        },
-        warning: {
-          DEFAULT: '#F59E0B',
-          light: '#FEF3C7',
-          dark: '#92400E'
-        },
-        surface: {
-          light: '#FFFFFF',
-          dark: '#0B1D3A',
-          exam: '#000000'
-        },
-        border: {
-          light: '#E2E8F0',
-          dark: '#1E3A5F',
-          exam: '#334155'
-        },
-        text: {
-          primary: {
-            light: '#0F172A',
-            dark: '#F8FAFC',
-            exam: '#FFFFFF'
+        semantic: {
+          correct: {
+            50: '#F0FDF4',
+            100: '#DCFCE7',
+            200: '#BBF7D0',
+            300: '#86EFAC',
+            400: '#4ADE80',
+            500: '#22C55E',
+            600: '#16A34A',
+            700: '#15803D',
+            800: '#166534',
+            900: '#14532D',
           },
-          secondary: {
-            light: '#475569',
-            dark: '#94A3B8',
-            exam: '#CBD5E1'
+          wrong: {
+            50: '#FEF2F2',
+            100: '#FEE2E2',
+            200: '#FECACA',
+            300: '#FCA5A5',
+            400: '#F87171',
+            500: '#EF4444',
+            600: '#DC2626',
+            700: '#B91C1C',
+            800: '#991B1B',
+            900: '#7F1D1D',
           },
-          muted: {
-            light: '#94A3B8',
-            dark: '#64748B',
-            exam: '#94A3B8'
-          }
-        }
+          warning: {
+            50: '#FFFBEB',
+            100: '#FEF3C7',
+            200: '#FDE68A',
+            300: '#FCD34D',
+            400: '#FBBF24',
+            500: '#F59E0B',
+            600: '#D97706',
+            700: '#B45309',
+            800: '#92400E',
+            900: '#78350F',
+          },
+        },
+        // Dark ("Slate Ink") Mode - using slate/ink scales
+        slate: {
+          50: '#F8FAFC',
+          100: '#F1F5F9',
+          200: '#E2E8F0',
+          300: '#CBD5E1',
+          400: '#94A3B8',
+          500: '#64748B',
+          600: '#475569',
+          700: '#334155',
+          800: '#1E293B',
+          900: '#0F172A',
+          950: '#020617',
+        },
+        // Exam ("High-Contrast") Mode
+        exam: {
+          50: '#1A1A1A',
+          100: '#141414',
+          200: '#0F0F0F',
+          300: '#0A0A0A',
+          400: '#050505',
+          500: '#000000',
+          600: '#000000',
+          700: '#000000',
+          800: '#000000',
+          900: '#000000',
+          950: '#000000',
+        },
+        'exam-ink': {
+          50: '#FFFFFF',
+          100: '#F9FAFB',
+          200: '#F3F4F6',
+          300: '#E5E7EB',
+          400: '#D1D5DB',
+          500: '#9CA3AF',
+          600: '#6B7280',
+          700: '#4B5563',
+          800: '#374151',
+          900: '#1F2937',
+          950: '#111827',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+        ui: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        editorial: ['Newsreader', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       fontSize: {
         'display-xl': ['4.5rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
@@ -101,7 +147,7 @@ const config: Config = {
         'body': ['1rem', { lineHeight: '1.6' }],
         'body-sm': ['0.875rem', { lineHeight: '1.5' }],
         'caption': ['0.75rem', { lineHeight: '1.5' }],
-        'tiny': ['0.625rem', { lineHeight: '1.5' }]
+        'tiny': ['0.625rem', { lineHeight: '1.5' }],
       },
       spacing: {
         '0': '0',
@@ -118,7 +164,7 @@ const config: Config = {
         '16': '4rem',
         '20': '5rem',
         '24': '6rem',
-        '32': '8rem'
+        '32': '8rem',
       },
       borderRadius: {
         'none': '0',
@@ -128,33 +174,34 @@ const config: Config = {
         'lg': '0.75rem',
         'xl': '1rem',
         '2xl': '1.5rem',
-        'full': '9999px'
+        'full': '9999px',
       },
       boxShadow: {
-        'card': '0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08)',
-        'card-hover': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
-        'elevated': '0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08)',
-        'modal': '0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-        'glow': '0 0 20px rgba(255, 153, 51, 0.3)',
-        'glow-success': '0 0 20px rgba(16, 185, 129, 0.3)',
-        'glow-danger': '0 0 20px rgba(239, 68, 68, 0.3)'
+        'card': '0 1px 3px 0 rgba(24, 24, 27, 0.06), 0 1px 2px -1px rgba(24, 24, 27, 0.06)',
+        'card-hover': '0 4px 12px -2px rgba(24, 24, 27, 0.08), 0 2px 6px -2px rgba(24, 24, 27, 0.05)',
+        'elevated': '0 12px 28px -6px rgba(24, 24, 27, 0.12), 0 8px 12px -6px rgba(24, 24, 27, 0.08)',
+        'modal': '0 24px 32px -8px rgba(24, 24, 27, 0.15), 0 8px 16px -8px rgba(24, 24, 27, 0.1)',
+        'tactile': '0 3px 0 0 #C2410C',
+        'tactile-hover': '0 4px 0 0 #C2410C',
       },
       animation: {
         'fade-in': 'fadeIn 200ms ease-out',
         'fade-out': 'fadeOut 150ms ease-in',
-        'slide-up': 'slideUp 300ms ease-out',
-        'slide-down': 'slideDown 300ms ease-out',
-        'slide-in-right': 'slideInRight 300ms ease-out',
-        'slide-in-left': 'slideInLeft 300ms ease-out',
-        'scale-in': 'scaleIn 200ms ease-out',
-        'scale-out': 'scaleOut 150ms ease-in',
+        'slide-up': 'slideUp 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'slide-down': 'slideDown 300ms cubic-bezier(0.4, 0, 0.2, 1)',
+        'slide-in-right': 'slideInRight 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'slide-in-left': 'slideInLeft 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'scale-in': 'scaleIn 200ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'scale-out': 'scaleOut 150ms cubic-bezier(0.4, 0, 0.2, 1)',
         'spin-slow': 'spin 3s linear infinite',
         'pulse-soft': 'pulse 3s ease-in-out infinite',
         'bounce-subtle': 'bounceSubtle 2s ease-in-out infinite',
         'ring-progress': 'ringProgress 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
         'confetti': 'confetti 2s ease-out forwards',
         'xp-fill': 'xpFill 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards',
-        'streak-flame': 'streakFlame 1s ease-in-out infinite alternate'
+        'streak-flame': 'streakFlame 1s ease-in-out infinite alternate',
+        'press': 'press 100ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'feedback-enter': 'feedbackEnter 300ms cubic-bezier(0.22, 1, 0.36, 1)',
       },
       keyframes: {
         fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
@@ -169,16 +216,19 @@ const config: Config = {
         ringProgress: { '0%': { strokeDashoffset: 'var(--circumference)' }, '100%': { strokeDashoffset: 'var(--offset)' } },
         confetti: { '0%': { transform: 'translateY(0) rotate(0deg)', opacity: '1' }, '100%': { transform: 'translateY(100vh) rotate(720deg)', opacity: '0' } },
         xpFill: { '0%': { width: '0%' }, '100%': { width: 'var(--progress)' } },
-        streakFlame: { '0%': { transform: 'scale(1) rotate(-2deg)' }, '100%': { transform: 'scale(1.05) rotate(2deg)' } }
+        streakFlame: { '0%': { transform: 'scale(1) rotate(-2deg)' }, '100%': { transform: 'scale(1.05) rotate(2deg)' } },
+        press: { '0%': { transform: 'scale(1)' }, '50%': { transform: 'scale(0.97)' }, '100%': { transform: 'scale(1)' } },
+        feedbackEnter: { '0%': { transform: 'translateY(8px) scale(0.98)', opacity: '0' }, '100%': { transform: 'translateY(0) scale(1)', opacity: '1' } },
       },
       transitionDuration: {
         'fast': '150ms',
         'normal': '200ms',
-        'slow': '300ms'
+        'slow': '300ms',
       },
       transitionTimingFunction: {
         'ease-out': 'cubic-bezier(0.22, 1, 0.36, 1)',
-        'ease-in-out': 'cubic-bezier(0.4, 0, 0.2, 1)'
+        'ease-in-out': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       screens: {
         'xs': '400px',
@@ -186,11 +236,11 @@ const config: Config = {
         'md': '768px',
         'lg': '1024px',
         'xl': '1280px',
-        '2xl': '1536px'
-      }
-    }
+        '2xl': '1536px',
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 }
 
 export default config

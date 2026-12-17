@@ -26,19 +26,20 @@ const labelSizes = {
 
 export const XPBar = ({ xp, showLevel = true, showLabel = true, size = 'md', className }: XPBarProps) => {
   const { level, currentXP, nextLevelXP, progress } = calculateLevel(xp)
+  const hasXP = xp > 0
 
   return (
     <div className={cn('w-full', className)}>
       {(showLabel || showLevel) && (
         <div className="flex items-center justify-between mb-1.5">
           {showLabel && (
-            <span className={cn('font-medium', labelSizes[size])}>
+            <span className={cn('font-medium text-ui', labelSizes[size])}>
               {showLevel ? `Level ${level} • ` : ''}XP
             </span>
           )}
           {showLevel && (
             <motion.span
-              className={cn('flex items-center gap-1 font-mono font-bold text-accent', labelSizes[size])}
+              className={cn('flex items-center gap-1 font-mono font-bold text-accent tabular-nums', labelSizes[size])}
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
             >
@@ -49,14 +50,19 @@ export const XPBar = ({ xp, showLevel = true, showLabel = true, size = 'md', cla
         </div>
       )}
       <div className={cn('xp-bar rounded-full overflow-hidden', sizeClasses[size])}>
-        <motion.div
-          className="xp-bar-fill h-full bg-gradient-to-r from-accent to-accent-hover rounded-full"
-          initial={{ width: 0 }}
-          animate={{ width: `${progress}%` }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        />
+        {hasXP ? (
+          <motion.div
+            className="xp-bar-fill h-full bg-gradient-to-r from-accent to-accent-hover rounded-full"
+            initial={{ width: 0 }}
+            animate={{ width: `${progress}%` }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          />
+        ) : (
+          // Empty track at 0 XP - just a subtle hint
+          <div className="h-full w-1.5 bg-accent/20 rounded-full" />
+        )}
       </div>
-      <div className="flex justify-between mt-1 text-xs text-text-muted-light dark:text-text-muted-dark font-mono">
+      <div className="flex justify-between mt-1 text-xs text-ink-muted dark:text-slate-ink-muted font-mono tabular-nums">
         <span>{currentXP.toLocaleString()} XP</span>
         <span>{nextLevelXP.toLocaleString()} XP to Level {level + 1}</span>
       </div>
@@ -92,8 +98,8 @@ export const StreakFire = ({ streak, size = 'md', showCount = true, animated = t
       </motion.div>
       {showCount && (
         <div className="flex flex-col">
-          <span className={cn('font-mono font-bold text-heading-sm', color)}>{streak}</span>
-          <span className="text-xs text-text-muted-light dark:text-text-muted-dark">Day Streak</span>
+          <span className={cn('font-mono font-bold text-heading-sm tabular-nums', color)}>{streak}</span>
+          <span className="text-xs text-ink-muted dark:text-slate-ink-muted">Day Streak</span>
         </div>
       )}
     </div>
@@ -134,7 +140,7 @@ export const LevelUpModal = ({ isOpen, onClose, newLevel, rewards }: LevelUpModa
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.8, y: 50 }}
         transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-        className="relative w-full max-w-md bg-surface-light dark:bg-surface-dark rounded-2xl shadow-modal overflow-hidden"
+        className="relative w-full max-w-md bg-paper-card dark:bg-slate-card rounded-2xl shadow-modal overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative overflow-hidden">
@@ -147,14 +153,14 @@ export const LevelUpModal = ({ isOpen, onClose, newLevel, rewards }: LevelUpModa
               transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.2 }}
               className="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-gradient-to-br from-accent to-amber-500 shadow-lg shadow-accent/40 mb-4"
             >
-              <Award className="w-12 h-12 text-primary-900" />
+              <Award className="w-12 h-12 text-white" />
             </motion.div>
             <motion.h2
               id="levelup-title"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="font-display font-bold text-display-sm text-text-primary-light dark:text-text-primary-dark"
+              className="font-ui font-bold text-display-sm text-ink-primary dark:text-slate-ink-primary"
             >
               Level Up!
             </motion.h2>
@@ -162,7 +168,7 @@ export const LevelUpModal = ({ isOpen, onClose, newLevel, rewards }: LevelUpModa
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="mt-2 text-body-lg text-text-secondary-light dark:text-text-secondary-dark"
+              className="mt-2 text-body-lg text-ink-secondary dark:text-slate-ink-secondary"
             >
               You reached <span className="font-bold text-accent">{levelName}</span> (Level {newLevel})
             </motion.p>
@@ -174,20 +180,20 @@ export const LevelUpModal = ({ isOpen, onClose, newLevel, rewards }: LevelUpModa
                 className="mt-6 flex flex-col gap-3"
               >
                 {rewards.xp && (
-                  <div className="flex items-center justify-center gap-2 text-success">
+                  <div className="flex items-center justify-center gap-2 text-semantic-correct">
                     <TrendingUp className="w-5 h-5" />
                     <span>+{rewards.xp} XP Bonus</span>
                   </div>
                 )}
                 {rewards.badge && (
-                  <div className="flex items-center justify-center gap-2 text-warning">
+                  <div className="flex items-center justify-center gap-2 text-semantic-warning">
                     <Award className="w-5 h-5" />
                     <span>New Badge: {rewards.badge}</span>
                   </div>
                 )}
                 {rewards.coins && (
                   <div className="flex items-center justify-center gap-2 text-accent">
-                    <span className="text-xl">🪙</span>
+                    <span className="text-xl" role="img" aria-label="coin">🪙</span>
                     <span>+{rewards.coins} Coins</span>
                   </div>
                 )}
@@ -200,7 +206,7 @@ export const LevelUpModal = ({ isOpen, onClose, newLevel, rewards }: LevelUpModa
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
           onClick={onClose}
-          className="w-full mx-6 mb-6 py-3 rounded-xl bg-accent text-primary-900 font-semibold hover:bg-accent-hover transition-colors"
+          className="w-full mx-6 mb-6 py-3 rounded-xl bg-accent text-white font-semibold hover:bg-accent-hover transition-colors"
         >
           Continue
         </motion.button>
@@ -221,10 +227,10 @@ export const BadgeGallery = ({ earnedBadges, className }: BadgeGalleryProps) => 
         const isEarned = earnedBadges.includes(badge.id)
         const rarityColors: Record<string, string> = {
           common: 'border-gray-300 dark:border-gray-600',
-          uncommon: 'border-success/50',
-          rare: 'border-primary/50',
+          uncommon: 'border-semantic-correct/50',
+          rare: 'border-accent/50',
           epic: 'border-purple-500/50',
-          legendary: 'border-warning/50',
+          legendary: 'border-semantic-warning/50',
           mythic: 'border-pink-500/50',
         }
 
@@ -238,13 +244,13 @@ export const BadgeGallery = ({ earnedBadges, className }: BadgeGalleryProps) => 
               'relative p-4 rounded-2xl border-2 transition-all duration-fast',
               isEarned
                 ? `bg-gradient-to-br from-${rarityColors[badge.rarity].replace('border-', '').replace('/50', '/10')} to-transparent border-${rarityColors[badge.rarity]} shadow-lg`
-                : 'bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark opacity-50 grayscale'
+                : 'bg-paper-card dark:bg-slate-card border-paper-border dark:border-slate-border opacity-50 grayscale'
             )}
             whileHover={isEarned ? { scale: 1.02, y: -2 } : {}}
           >
             <div className="text-3xl mb-2" role="img" aria-label={badge.icon}>{badge.icon}</div>
-            <h4 className="font-semibold text-text-primary-light dark:text-text-primary-dark truncate">{badge.name}</h4>
-            <p className="text-xs text-text-secondary-light dark:text-text-secondary-dark mt-1 line-clamp-2">{badge.description}</p>
+            <h4 className="font-semibold text-ink-primary dark:text-slate-ink-primary truncate">{badge.name}</h4>
+            <p className="text-xs text-ink-secondary dark:text-slate-ink-secondary mt-1 line-clamp-2">{badge.description}</p>
             {!isEarned && (
               <motion.div
                 className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/50"
@@ -255,7 +261,7 @@ export const BadgeGallery = ({ earnedBadges, className }: BadgeGalleryProps) => 
               </motion.div>
             )}
             {isEarned && (
-              <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-success flex items-center justify-center">
+              <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-semantic-correct flex items-center justify-center">
                 <span className="text-white text-xs">✓</span>
               </div>
             )}

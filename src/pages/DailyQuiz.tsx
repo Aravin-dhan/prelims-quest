@@ -4,7 +4,6 @@ import { ArrowLeft, BookOpen } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useQuizStore } from '@/stores/quizStore'
 import { QuestionCard } from '@/components/question/QuestionCard'
-import { ExplanationCard } from '@/components/question/ExplanationCard'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -35,7 +34,6 @@ export function DailyQuiz() {
     eliminateOption,
     toggleFlag,
     submitAnswer,
-    nextQuestion,
     skipQuestion,
     tickTimer,
     resetQuiz,
@@ -75,10 +73,6 @@ export function DailyQuiz() {
     }
   }
 
-  const handleNext = () => {
-    nextQuestion()
-  }
-
   if (loading) {
     return (
       <div className="flex h-[60vh] items-center justify-center">
@@ -95,12 +89,12 @@ export function DailyQuiz() {
         className="max-w-2xl mx-auto text-center py-12"
       >
         <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center mx-auto mb-6">
-          <BookOpen className="w-10 h-10 text-primary-900" />
+          <BookOpen className="w-10 h-10 text-white" />
         </div>
-        <h1 className="font-display font-bold text-heading-xl text-text-primary-light dark:text-text-primary-dark mb-3">
+        <h1 className="font-ui font-bold text-heading-xl text-ink-primary dark:text-slate-ink-primary mb-3">
           Daily Quiz
         </h1>
-        <p className="text-text-secondary-light dark:text-text-secondary-dark mb-8">
+        <p className="text-ink-secondary dark:text-slate-ink-secondary mb-8 text-editorial">
           10 Polity & Constitution questions • 12 minutes • Fresh every day
         </p>
         <Button variant="primary" size="xl" onClick={loadDailyQuiz} fullWidth iconLeft={<BookOpen className="w-5 h-5" />}>
@@ -121,13 +115,13 @@ export function DailyQuiz() {
         <Confetti trigger={confettiTrigger + 1} count={70} />
         <Card className="mb-6">
           <div className="text-center py-8 px-4">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-success to-green-600 flex items-center justify-center mx-auto mb-4">
-              <span className="text-3xl">🎉</span>
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-semantic-correct to-green-600 flex items-center justify-center mx-auto mb-4">
+              <span className="text-3xl" role="img" aria-label="celebration">🎉</span>
             </div>
-            <h2 className="font-display font-bold text-heading-lg text-text-primary-light dark:text-text-primary-dark mb-2">
+            <h2 className="font-ui font-bold text-heading-lg text-ink-primary dark:text-slate-ink-primary mb-2">
               Quiz Complete!
             </h2>
-            <p className="text-text-secondary-light dark:text-text-secondary-dark mb-6">
+            <p className="text-ink-secondary dark:text-slate-ink-secondary mb-6 text-editorial">
               You scored {sessionCorrect}/{sessionAttempted} with {sessionXP} XP earned
             </p>
             <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -170,13 +164,10 @@ export function DailyQuiz() {
         animate={{ opacity: 1, y: 0 }}
         className="flex items-center justify-between mb-4"
       >
-        <button onClick={() => navigate('/')} className="p-2 rounded-xl hover:bg-surface-hover transition-colors">
+        <button onClick={() => navigate('/')} className="p-2 rounded-xl hover:bg-paper-elevated dark:hover:bg-slate-elevated text-ink-secondary dark:text-slate-ink-secondary" aria-label="Back to Dashboard">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="flex items-center gap-2">
-          <span className="font-mono text-body text-text-muted-light dark:text-text-muted-dark">
-            Q.{currentIndex + 1}/{questions.length}
-          </span>
           <Badge variant="xp" size="sm">+{sessionXP} XP</Badge>
         </div>
       </motion.div>
@@ -200,22 +191,6 @@ export function DailyQuiz() {
         isCorrect={isCorrect}
       />
 
-      {showExplanation && (
-        <div className="mt-4">
-          <ExplanationCard
-            question={currentQuestion}
-            selectedOption={answers[currentQuestion.id]}
-            isCorrect={isCorrect}
-            timeTaken={Math.max(1000, (totalTime - timeRemaining) * 1000)}
-            onNext={handleNext}
-            onReviewLater={() => {
-              if (!flaggedQuestions.includes(currentQuestion.id)) toggleFlag()
-              handleNext()
-            }}
-          />
-        </div>
-      )}
-
       {/* Progress dots */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -227,8 +202,8 @@ export function DailyQuiz() {
             key={q.id}
             className={cn(
               'w-2.5 h-2.5 rounded-full transition-colors',
-              i === currentIndex ? 'bg-accent scale-125' : answers[q.id] ? 'bg-success' : 'bg-border-light dark:bg-border-dark',
-              flaggedQuestions.includes(q.id) && 'ring-2 ring-warning'
+              i === currentIndex ? 'bg-accent scale-125' : answers[q.id] ? 'bg-semantic-correct' : 'bg-paper-border dark:bg-slate-border',
+              flaggedQuestions.includes(q.id) && 'ring-2 ring-semantic-warning'
             )}
           />
         ))}

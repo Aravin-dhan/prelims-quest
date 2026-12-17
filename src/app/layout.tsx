@@ -29,14 +29,14 @@ export function Layout() {
 
   if (!mounted) {
     return (
-      <div className="fixed inset-0 bg-surface-light dark:bg-surface-dark flex items-center justify-center">
+      <div className="fixed inset-0 bg-paper-canvas dark:bg-slate-canvas flex items-center justify-center">
         <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen bg-paper-canvas dark:bg-slate-canvas">
       {/* Mobile bottom nav */}
       <BottomNav navigation={navigation} location={location} />
 
@@ -63,27 +63,35 @@ export function Layout() {
       </AnimatePresence>
 
       {/* Main content */}
-      <main className="lg:pl-64 pb-20 lg:pb-0 min-h-screen">
+      <main className="lg:pl-64 pb-24 lg:pb-0 min-h-screen">
         {/* Mobile header */}
-        <header className="lg:hidden sticky top-0 z-30 bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md border-b border-border-light dark:border-border-dark">
+        <header className="lg:hidden sticky top-0 z-30 bg-paper-card/80 dark:bg-slate-card/80 backdrop-blur-md border-b border-paper-border dark:border-slate-border">
           <div className="flex items-center justify-between h-16 px-4">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setSidebarOpen(true)}
-                className="p-2 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark"
+                className="p-2 rounded-xl bg-paper-card dark:bg-slate-card border border-paper-border dark:border-slate-border text-ink-primary dark:text-slate-ink-primary"
                 aria-label="Open menu"
               >
                 <Menu className="w-6 h-6" />
               </button>
-              <span className="font-display font-semibold text-heading-md text-text-primary-light dark:text-text-primary-dark">
+              <span className="font-ui font-semibold text-heading-md text-ink-primary dark:text-slate-ink-primary">
                 PrelimsQuest
               </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                className="p-2 rounded-xl bg-paper-card dark:bg-slate-card border border-paper-border dark:border-slate-border text-ink-secondary dark:text-slate-ink-secondary"
+                aria-label="Settings"
+              >
+                <Settings className="w-5 h-5" />
+              </button>
             </div>
           </div>
         </header>
 
         {/* Page content */}
-        <div className="p-4 lg:p-6 pt-0 lg:pt-6 animate-fade-in">
+        <div className="p-4 lg:p-6 pt-4 lg:pt-6 animate-fade-in">
           <Outlet />
         </div>
       </main>
